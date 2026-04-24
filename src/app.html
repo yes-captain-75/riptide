@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%sveltekit.assets%/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Riptide — Ocean for Cinema 4D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      #app-loading {
+        position: fixed;
+        inset: 0;
+        background: #181818;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 1.5rem;
+        z-index: 9999;
+      }
+      #app-loading .logo {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 4rem;
+        color: #9b8ec4;
+        text-shadow: 0 0 20px rgba(155, 142, 196, 0.4);
+        letter-spacing: 0.1em;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      #app-loading .spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(155, 142, 196, 0.1);
+        border-top-color: #9b8ec4;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+      }
+      body.app-ready #app-loading {
+        display: none;
+      }
+    </style>
+    %sveltekit.head%
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div id="app-loading">
+      <div class="logo">Riptide</div>
+      <div class="spinner"></div>
+    </div>
+    <div style="display: contents">%sveltekit.body%</div>
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+          document.body.classList.add('app-ready');
+        }, 100);
+      });
+    </script>
+  </body>
+</html>

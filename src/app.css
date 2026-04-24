@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+/* === CUSTOM FONTS === */
+@theme {
+  /*
+   * Drop Dead THEME CUSTOMIZATION
+   * Change these values to customize the app appearance
+   */
+
+  /* === PRIMARY BRAND COLORS === */
+  --color-green: #00ff99;
+  --color-green-dark: #007750;
+  --color-green-mid: #00c46a;
+  --color-purple: #9b8ec4;
+  --color-purple-dark: #6d5fa0;
+
+  /* === BACKGROUND COLORS === */
+  /* Deep black for main background */
+  --color-black: #181818;
+  /* Slightly lighter black for cards/panels */
+  --color-black-soft: #252525;
+  /* Dark grey for secondary backgrounds */
+  --color-grey-dark: #2a2a2a;
+  /* Medium grey for borders */
+  --color-grey: #363636;
+  /* Light grey for muted text */
+  --color-grey-light: #888888;
+
+  /* === TEXT COLORS === */
+  --color-white: #e8e8e8;
+  --color-white-bright: #ffffff;
+
+  /* === TAILWIND COLOR MAPPINGS === */
+  /* These connect to Tailwind's built-in utilities */
+  --color-background: var(--color-black);
+  --color-foreground: var(--color-white);
+  --color-card: var(--color-black-soft);
+  --color-card-foreground: var(--color-white);
+  --color-popover: var(--color-black);
+  --color-popover-foreground: var(--color-white);
+  --color-primary: var(--color-purple);
+  --color-primary-foreground: var(--color-white-bright);
+  --color-secondary: var(--color-grey-dark);
+  --color-secondary-foreground: var(--color-white);
+  --color-muted: var(--color-grey-dark);
+  --color-muted-foreground: var(--color-grey-light);
+  --color-accent: var(--color-green);
+  --color-accent-foreground: var(--color-black);
+  --color-success: var(--color-green);
+  --color-success-foreground: var(--color-black);
+  --color-destructive: #5a5a6e;
+  --color-destructive-foreground: var(--color-white);
+  --color-border: var(--color-grey);
+  --color-input: var(--color-grey-dark);
+  --color-ring: var(--color-purple);
+  --radius: 0.5rem;
+
+  /* === TYPOGRAPHY === */
+  --font-sans: 'SF Mono', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  /* Logo SVG drop-shadow glow — pulses on the actual path shapes */
+  .logo-glow {
+    animation: logo-pulse-glow 3s ease-in-out infinite;
+  }
+
+  @keyframes logo-pulse-glow {
+    0%, 100% {
+      filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-green) 25%, transparent))
+              drop-shadow(0 0 6px color-mix(in srgb, var(--color-green-dark) 15%, transparent));
+    }
+    50% {
+      filter: drop-shadow(0 0 8px color-mix(in srgb, var(--color-green) 40%, transparent))
+              drop-shadow(0 0 8px color-mix(in srgb, var(--color-green-mid) 30%, transparent))
+              drop-shadow(0 0 8px color-mix(in srgb, var(--color-green-dark) 15%, transparent));
+    }
+  }
+
+  /* Orange glow effect for title with pulsing animation */
+  .purple-glow {
+    text-shadow: 0 0 10px color-mix(in srgb, var(--color-purple) 50%, transparent);
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      text-shadow: 0 0 10px color-mix(in srgb, var(--color-purple) 50%, transparent);
+    }
+    50% {
+      text-shadow: 0 0 20px color-mix(in srgb, var(--color-purple) 80%, transparent),
+                   0 0 30px color-mix(in srgb, var(--color-purple) 40%, transparent);
+    }
+  }
+
+  /* ===== GRAVE ANIMATIONS ===== */
+
+  .grave-emoji {
+    transition: filter 0.6s ease;
+    display: block;
+  }
+
+  /* idle — slow breathing bob */
+  .grave-idle .grave-emoji {
+    animation: grave-idle-bob 4s ease-in-out infinite;
+  }
+
+  @keyframes grave-idle-bob {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-3px); }
+  }
+
+  /* dragover — shake like something's trying to get out */
+  .grave-dragover .grave-emoji {
+    animation: grave-shake 0.15s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px color-mix(in srgb, var(--color-purple) 70%, transparent));
+  }
+
+  @keyframes grave-shake {
+    0%   { transform: rotate(-4deg) translateY(-2px); }
+    25%  { transform: rotate(4deg)  translateY(2px); }
+    50%  { transform: rotate(-3deg) translateY(-3px); }
+    75%  { transform: rotate(3deg)  translateY(1px); }
+    100% { transform: rotate(-4deg) translateY(-2px); }
+  }
+
+  /* loaded — slow green pulse, slight tilt */
+  .grave-loaded .grave-emoji {
+    animation: grave-loaded-pulse 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--color-green) 40%, transparent)) sepia(0.3) hue-rotate(60deg) saturate(1.5);
+  }
+
+  @keyframes grave-loaded-pulse {
+    0%, 100% { transform: translateY(0) rotate(-1deg); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-green) 30%, transparent)) sepia(0.3) hue-rotate(60deg) saturate(1.5); }
+    50%       { transform: translateY(-4px) rotate(1deg); filter: drop-shadow(0 0 18px color-mix(in srgb, var(--color-green) 70%, transparent)) sepia(0.5) hue-rotate(70deg) saturate(2); }
+  }
+
+  /* alive — wild celebration spin then settle into green glow */
+  .grave-alive .grave-emoji {
+    animation: grave-alive 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards,
+               grave-alive-idle 3s ease-in-out 0.6s infinite;
+    filter: drop-shadow(0 0 20px color-mix(in srgb, var(--color-green) 80%, transparent)) sepia(1) hue-rotate(60deg) saturate(3);
+  }
+
+  @keyframes grave-alive {
+    0%   { transform: rotate(0deg)   scale(1); }
+    20%  { transform: rotate(-15deg) scale(1.2); }
+    40%  { transform: rotate(15deg)  scale(0.9); }
+    60%  { transform: rotate(-10deg) scale(1.15); }
+    80%  { transform: rotate(8deg)   scale(0.95); }
+    100% { transform: rotate(0deg)   scale(1); }
+  }
+
+  @keyframes grave-alive-idle {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%       { transform: translateY(-5px) scale(1.05); }
+  }
+
+  /* alive label flicker */
+  .alive-label {
+    animation: alive-flicker 1.8s ease-in-out infinite;
+    text-shadow: 0 0 8px currentColor;
+  }
+
+  @keyframes alive-flicker {
+    0%, 100% { opacity: 1; }
+    45%       { opacity: 1; }
+    50%       { opacity: 0.4; }
+    55%       { opacity: 1; }
+    70%       { opacity: 1; }
+    73%       { opacity: 0.2; }
+    76%       { opacity: 1; }
+  }
+
+
+  .card-hover {
+    transition: all 0.2s ease;
+  }
+
+  .card-hover:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--color-purple) 15%, transparent);
+  }
+
+  /* Status dot glow effects */
+  .purple-dot-glow {
+    box-shadow: 0 0 8px color-mix(in srgb, var(--color-purple) 60%, transparent);
+  }
+
+  .success-dot-glow {
+    box-shadow: 0 0 8px color-mix(in srgb, var(--color-success) 60%, transparent);
+  }
+}
